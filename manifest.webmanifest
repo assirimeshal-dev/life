@@ -1,0 +1,31 @@
+{
+ "id": "./",
+ "name": "Jack of all trades",
+ "short_name": "Jack",
+ "description": "Your day, your life and your money in one place.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#07080d",
+ "theme_color": "#07080d",
+ "icons": [
+  {
+   "src": "i/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "i/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "i/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
