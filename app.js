@@ -409,6 +409,7 @@ KIND | short name with the course | YYYY-MM-DD | HH:MM
 KIND is one of EXAM, DEADLINE, EVENT, GRADE.
 Copy the date from the email and never guess one. If the year is missing, use the first such date after today. If both a Hijri and a Gregorian date are written, use the Gregorian one. The time is 24-hour. If there is no time, write -.
 For GRADE, use today's date. For an important announcement with no date, use EVENT and today's date. Leave out an exam or a deadline that has no date.
+If classes are suspended or moved online (تعليق الدراسة، الدراسة عن بعد، تحويل الدراسة إلى إلكترونية), always write it: EVENT, a name such as تعليق الدراسة or الدراسة عن بعد, and the day it starts, or today's date if no day is written.
 If there is nothing like this, write only: NONE
 Here are today's date, the subject and the email:
 `;
