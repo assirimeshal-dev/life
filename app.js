@@ -417,7 +417,7 @@ const mtok = s => new Set(String(s).toLowerCase().replace(/[أإآ]/g,'ا').repl
 /* the same thing often comes in two emails: same day, and a word of the name in common */
 const msame = (x,o) => { if (x.d!==o.d) return false; const A1 = mtok(x.n), B = mtok(nm(o)), e = EXR.test(x.n)||x.k==='exam', f = EXR.test(nm(o)); if (!A1.size||!B.size) return e===f&&x.n.toLowerCase()===nm(o).toLowerCase(); let c = 0; A1.forEach(w=>B.has(w)&&c++); return e&&f?c>0:c/Math.min(A1.size,B.size)>=.6; };
 function mput(L) { const to = area('pharm')?'pharm':C.areas[0]?.id, add = []; if (!to) return add; C.ms = C.ms||[];
-  L.forEach(x=>{ let n = x.n; if (x.k==='exam'&&!EXR.test(n)) n = /[\u0621-\u064a]/.test(n)?'اختبار '+n:n+' exam'; if (x.k==='grade'&&!/grade|result|درج|نتيج|نتائج/i.test(n)) n = /[\u0621-\u064a]/.test(n)?'درجات '+n:n+' grades';
+  L.map(x=>x.tm==='00:00'?{...x,tm:null}:x).forEach(x=>{ let n = x.n; if (x.k==='exam'&&!EXR.test(n)) n = /[\u0621-\u064a]/.test(n)?'اختبار '+n:n+' exam'; if (x.k==='grade'&&!/grade|result|درج|نتيج|نتائج/i.test(n)) n = /[\u0621-\u064a]/.test(n)?'درجات '+n:n+' grades';
     const y = {...x,n}; const had = x.tm&&C.ev.find(o=>!o.tm&&msame(y,o)); if (had) { had.tm = x.tm; save(); return; }
     if ([...C.ev,...C.dead,...C.exams.filter(e=>e.d)].some(o=>msame(y,o))||C.ms.some(o=>msame(y,o))) return;
     const k = x.k==='dead'?'dead':'ev', o = {id:uid(),a:to,n,d:x.d,...(k==='dead'?{note:''}:{tm:x.tm||''}),ml:1}; useT(to,k==='dead'?'dead':'cal'); C[k].push(o); C.ms.push({n,d:x.d}); add.push([k,o]); });
