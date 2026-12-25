@@ -403,12 +403,12 @@ function nH() { const f = nf(), on = !!ND&&!ND.lost, L = on?nplan():[], n = L[0]
 /* ============ university email: the iPhone reads it, only the name and date of an event come here ============ */
 const MU = NU.replace('jack-push','jack-mail'); let ML = null, mbusy = false;
 const mapi = b => napi({id:ND.id,secret:ND.secret,...b},{},MU);
-const MP = `Read the email at the end. It was sent to a pharmacy student at a university. Find only what he must know: an exam, a quiz, an assignment deadline, a lecture or meeting he must attend, a registration date, or grades that were published. Ignore ads, newsletters, surveys, courses, competitions, general news, and the warning about outside senders.
+const MP = `Read the email at the end. It was sent to a pharmacy student at a university. Find only what he must know: an exam, a quiz, an assignment deadline, a lecture or meeting he must attend, a registration date, grades that were published, or an important announcement about his courses (a lecture cancelled or moved, a new room or schedule, papers he must hand in). The email may be in Arabic: اختبار or امتحان is EXAM, تسليم or آخر موعد is DEADLINE, درجات or نتائج is GRADE, إعلان or محاضرة is EVENT. Ignore ads, newsletters, surveys, courses, competitions, general news, and the warning about outside senders.
 Write one line for each thing, in exactly this form and with nothing else:
 KIND | short name with the course | YYYY-MM-DD | HH:MM
 KIND is one of EXAM, DEADLINE, EVENT, GRADE.
 Copy the date from the email and never guess one. If the year is missing, use the first such date after today. If both a Hijri and a Gregorian date are written, use the Gregorian one. The time is 24-hour. If there is no time, write -.
-For GRADE, use today's date. Leave out anything else that has no date.
+For GRADE, use today's date. For an important announcement with no date, use EVENT and today's date. Leave out an exam or a deadline that has no date.
 If there is nothing like this, write only: NONE
 Here are today's date, the subject and the email:
 `;
