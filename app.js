@@ -170,8 +170,8 @@ R.home = () => {
 };
 
 /* ============ DAY ============ */
-/* how much a task weighs: one to four bars, in the colour of its card */
-const pwr = x => { const a = lfA(x); if (!a) return ''; const z = x.z||(x.r?1:(C.at.find(y=>y.id===x.src)||{}).z||2), S = SZ(), n = S.findIndex(s=>s[0]===z); return n<0?'':`<span class="pw" style="--p:${colr(a)}" role="img" aria-label="${T('Size: ','الحجم: ')}${S[n][1]}">${S.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`; };
+/* how much a task weighs: a straight line of four parts, in the colour of the theme */
+const pwr = x => { const a = lfA(x); if (!a) return ''; const z = x.z||(x.r?1:(C.at.find(y=>y.id===x.src)||{}).z||2), S = SZ(), n = S.findIndex(s=>s[0]===z); return n<0?'':`<span class="pw" role="img" aria-label="${T('Size: ','الحجم: ')}${S[n][1]}">${S.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`; };
 const row = x => { const f = frac(x); return `<div class="it ${x.r?'':'o'} ${x.d?'d':''}" data-id="${x.id}"><button class="ck" style="--p:${Math.round(f*100)}" data-a="ck" data-id="${x.id}" aria-label="${T('Done','تم')}">${CK}</button><button class="b" data-a="open" data-id="${x.id}"><span>${esc(nm(x)||x.t)}</span><span class="sub"><i class="kd">${x.r?T('Daily','يومية'):T('Today only','اليوم فقط')}</i>${lfN(x)?` · ${esc(lfN(x))}`:''}${x.goal&&!x.d?` · ${N(num(cur().cnt[x.id]||0)+' / '+num(x.goal))}${isMl(x)?' '+T('ml','مل'):''}`:f&&!x.d?` · ${N(Math.round(f*100)+'%')}`:''}</span></button>${pwr(x)}<span class="hd">${GRIP}</span></div>`; };
 R.day = () => { const c = score(), o = day(), late = C.cur<today()&&new Date().getHours()>=5;
   return head(T('Today','اليوم'), fmt(C.cur,{weekday:'long',day:'numeric',month:'long'}))
