@@ -481,8 +481,8 @@ function welcome() { C = C||blank(); open(`<div style="display:grid;justify-item
 const due = () => fins().length>2&&Date.now()-(C.bk||0)>7*864e5&&Date.now()>(C.bkl||0);
 
 /* ============ notifications: the server gets times only, the words stay on this phone ============ */
-const NU = 'https://ijhiqaqgzufohpilyqak.supabase.co/functions/v1/jack-push', NT = {dl:1,ev:1,log:1,bill:1};
-const nf = () => ({...NT,...(C.nf||{})});
+const NU = 'https://ijhiqaqgzufohpilyqak.supabase.co/functions/v1/jack-push', NT = {dl:1,ev:1,log:1,bill:0};
+const nf = () => NT;
 let ND = null; try { ND = JSON.parse(localStorage.getItem(LS+'nd')); } catch(e) {}
 const setND = v => { ND = v; try { v?localStorage.setItem(LS+'nd',JSON.stringify(v)):localStorage.removeItem(LS+'nd'); } catch(e) {} };
 const napi = async (b,o={},u=NU) => { const q = await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),...o}); const j = await q.json().catch(()=>({})); if (!q.ok) throw Object.assign(new Error(j.error||'net'),{code:j.error||'net'}); return j; };
